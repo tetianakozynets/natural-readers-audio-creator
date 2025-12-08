@@ -16,7 +16,7 @@ chrome.runtime.onMessage.addListener((msg) => {
 
       for (let i = 0; i < narrations.length; i++) {
         const voiceName = i % 2 === 0 ? "Carole" : "Michael";
-        narrations[i].parts.forEach((content) => {
+        narrations[i].parts.forEach((narration) => {
           // to add new text area
           addBtn.click();
 
@@ -27,7 +27,19 @@ chrome.runtime.onMessage.addListener((msg) => {
 
           voiceOrder.push(voiceName);
 
-          textArea.innerHTML = content;
+          //if text is too big (2000 symbols max)
+
+          textArea.innerHTML = narration;
+
+          if (narration.length > 2000) {
+            const splitText = document.querySelector(
+              ".nr-text-primary.nr-text-underline.cursor-pointer"
+            );
+            if (splitText) {
+              splitText.click();
+            }
+            //look how to track how many new blocks appear
+          }
           globalIndex++;
         });
       }
@@ -64,11 +76,15 @@ chrome.runtime.onMessage.addListener((msg) => {
       });
     }
     const selectAll = document.querySelector("#mat-checkbox-1-input");
-    const downloadBtn = document.querySelector(
-      ".mat-focus-indicator mat-menu-trigger mat-stroked-button mat-button-base mat-primary cdk-focused cdk-mouse-focused"
+    const openDownloadMenu = document.querySelector(
+      ".mat-focus-indicator.mat-menu-trigger.mat-stroked-button.mat-button-base.mat-primary"
     );
     if (msg.isChecked) {
       selectAll.click();
+      openDownloadMenu.click();
+      const downloadBtn = document.querySelector(
+        ".mat-focus-indicator.btn-editor-download.mat-stroked-button.mat-button-base.mat-primary"
+      );
       downloadBtn.click();
     }
   }
