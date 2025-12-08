@@ -1,0 +1,123 @@
+:root {
+  --primary-color: #6790ef;
+  --secondaty-color: #3d4145;
+}
+p {
+  margin: 0;
+}
+* {
+  color: var(--secondaty-color);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+.container {
+  width: 400px;
+  padding: 1.5em;
+}
+.title {
+  font-size: 2em;
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 500;
+}
+.sub-title {
+  font-weight: 300;
+  font-size: 1.2em;
+  margin: 0.5em 0;
+  text-align: center;
+}
+.hidden {
+  display: none;
+}
+.img-file {
+  opacity: 0.5;
+  max-width: 8%;
+}
+.upload-area {
+  padding: 2em 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5em;
+  width: 100%;
+  border-radius: 1em;
+  border: 2px dashed rgba(70, 75, 78, 40%);
+  background-color: none;
+  cursor: pointer;
+}
+.upload-area.dragover {
+  border-color: #4a90e2;
+  background-color: #e9f3ff;
+}
+.upload-area:hover {
+  border-color: #4f46e5;
+  background: #f6f9ff;
+}
+.img-upload {
+  max-width: 8%;
+  opacity: 0.5;
+}
+.instruction {
+  opacity: 0.5;
+}
+.form-switch {
+  padding: 1em 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+}
+.form-switch .form-check-input:checked {
+  background-position: right center;
+  background-image: url(images/checked.svg);
+}
+.form-check-input:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+.form-check-input {
+  width: 2em;
+  margin: 0;
+  background-image: url(images/unchecked.svg);
+  background-position: left center;
+  border-radius: 2em;
+  transition: background-position 0.15s ease-in-out;
+  vertical-align: top;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  height: 1em;
+  -webkit-print-color-adjust: exact;
+}
+.form-check-input:focus {
+  border-color: #86b7fe;
+  background-image: url(images/checked-focus.svg);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+.btn {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 0.8em 0;
+  width: 100%;
+  border: none;
+  font-weight: 500;
+  border-radius: 1em;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: #537cdb;
+}
+.signature {
+  font-size: 0.3em;
+  text-align: center;
+  margin-top: 2em;
+  opacity: 0.5;
+}
