@@ -1,3 +1,8 @@
+console.log("POPUP.JS LOADED");
+chrome.runtime.sendMessage({ ping: true });
+
+let selectedFileContent = null;
+let selectedFileName = "";
 const uploadArea = document.querySelector(".upload-area");
 const uploadInput = document.getElementById("file-input");
 const fileImg = document.querySelector(".img-file");
@@ -7,8 +12,6 @@ const fileNameVar = document.querySelector(".file-name");
 const container = document.querySelector(".container");
 const startBtn = document.querySelector("#start-btn");
 const autoDownload = document.querySelector("#autoDownload");
-let selectedFileContent = null;
-let selectedFileName = "";
 
 uploadArea.addEventListener("click", () => uploadInput.click());
 
@@ -30,13 +33,11 @@ uploadArea.addEventListener("drop", (event) => {
     handleFile(files[0]);
   }
 });
-
 startBtn.addEventListener("click", (e) => {
   if (!selectedFileContent) {
     alert("Please upload a file first!");
     return;
   }
-
   chrome.runtime.sendMessage({
     action: "fileUploaded",
     file: selectedFileContent,
@@ -45,7 +46,7 @@ startBtn.addEventListener("click", (e) => {
   });
 
   console.log("File sent to background after Start click");
-  window.close();
+  //window.close();
 });
 
 uploadInput.addEventListener("change", (event) => {
@@ -75,7 +76,6 @@ function handleFile(file) {
   instruction.style.fontWeight = "500";
   fileNameVar.textContent = fileName;
   uploadArea.style.backgroundColor = "rgba(0,0,0,0.1)";
-  //   console.log(file);
 
   const reader = new FileReader();
 

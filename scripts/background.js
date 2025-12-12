@@ -24,6 +24,9 @@ const parseNarrations = (text) => {
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.ping) {
+    return;
+  }
   if (msg.action === "fileUploaded") {
     console.log("Background received file:", msg.name);
     let data = msg.file;
