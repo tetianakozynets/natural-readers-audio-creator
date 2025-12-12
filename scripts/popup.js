@@ -46,7 +46,7 @@ startBtn.addEventListener("click", (e) => {
   });
 
   console.log("File sent to background after Start click");
-  //window.close();
+  window.close();
 });
 
 uploadInput.addEventListener("change", (event) => {
