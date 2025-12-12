@@ -17,14 +17,12 @@ window.addEventListener("load", () => {
         for (let i = 0; i < narrations.length; i++) {
           const voiceName = i % 2 === 0 ? "Carole" : "Michael";
           narrations[i].parts.forEach((narration) => {
-            // to add new text area
-            //addBtn.click();
-
             // continue with text
             let textArea = document.querySelector(
               `.read-item-text[read-index="${globalIndex}"] > p`
             );
             if (!textArea) {
+              // to add new text area
               addBtn.click();
               textArea = document.querySelector(
                 `.read-item-text[read-index="${globalIndex}"] > p`
@@ -37,6 +35,7 @@ window.addEventListener("load", () => {
             //console.log(narration.length);
 
             if (narration.length > 1999) {
+              // to add new text area
               textArea.focus();
               const inputEvent = new Event("input", { bubbles: true });
               textArea.dispatchEvent(inputEvent);
@@ -48,16 +47,12 @@ window.addEventListener("load", () => {
               );
 
               if (splitText) {
-                console.log(`Global index at the beginig: ${globalIndex}`);
+                console.log(`${globalIndex}`);
                 let beforeSplit = document.querySelectorAll(".read-item-text");
-                console.log(
-                  `Before split amount off areas: ${beforeSplit.length}`
-                );
+                console.log(`start split`);
                 splitText.click();
                 let afterSplit = document.querySelectorAll(".read-item-text");
-                console.log(
-                  `After split amount off areas: ${afterSplit.length}`
-                );
+                console.log(`end split`);
                 let newBlocks = afterSplit.length - beforeSplit.length;
                 globalIndex += newBlocks;
                 for (let j = 0; j <= newBlocks; j++) {
