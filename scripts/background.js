@@ -32,6 +32,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     let data = msg.file;
     let narrations = parseNarrations(data);
     let isChecked = msg.download;
+    let voices = msg.voices;
     console.log(narrations);
 
     chrome.tabs.query({ url: "*://*.naturalreaders.com/*" }, (tabs) => {
@@ -42,6 +43,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         action: "startNarrationUpload",
         narrations,
         isChecked,
+        voices,
       });
     });
   }

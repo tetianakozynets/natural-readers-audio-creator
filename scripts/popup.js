@@ -33,7 +33,12 @@ uploadArea.addEventListener("drop", (event) => {
     handleFile(files[0]);
   }
 });
+
 startBtn.addEventListener("click", (e) => {
+  const voiceCheckbox = document.querySelector(
+    '.voices-box input[name="flexRadioDefault"]:checked'
+  );
+
   if (!selectedFileContent) {
     alert("Please upload a file first!");
     return;
@@ -43,6 +48,7 @@ startBtn.addEventListener("click", (e) => {
     file: selectedFileContent,
     name: selectedFileName,
     download: autoDownload.checked,
+    voices: voiceCheckbox.value || "Carole",
   });
 
   console.log("File sent to background after Start click");

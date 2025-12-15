@@ -2,7 +2,7 @@ window.addEventListener("load", () => {
   chrome.runtime.onMessage.addListener((msg) => {
     if (msg.action === "startNarrationUpload") {
       let narrations = msg.narrations;
-
+      const mainVoices = msg.voices;
       if (narrations) {
         console.log(narrations);
         const addBtn = document.querySelector(
@@ -13,9 +13,19 @@ window.addEventListener("load", () => {
 
         //to track voices
         let voiceOrder = [];
+        const isFirstVoicePrimary = Math.random() < 0.5;
 
         for (let i = 0; i < narrations.length; i++) {
-          const voiceName = i % 2 === 0 ? "Carole" : "Michael";
+          let voiceName;
+
+          if (mainVoices === "Carol") {
+            voiceName =
+              (i % 2 === 0) === isFirstVoicePrimary ? "Carole" : "Michael";
+          } else {
+            voiceName =
+              (i % 2 === 0) === isFirstVoicePrimary ? "Will" : "Arayah";
+          }
+
           narrations[i].parts.forEach((narration) => {
             // continue with text
             let textArea = document.querySelector(

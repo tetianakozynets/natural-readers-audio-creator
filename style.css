@@ -74,11 +74,11 @@ img {
   background-position: right center;
   background-image: url(images/checked.svg);
 }
-.form-check-input:checked {
+.form-switch .form-check-input:checked {
   background-color: #0d6efd;
   border-color: #0d6efd;
 }
-.form-check-input {
+.form-switch .form-check-input {
   width: 2em;
   margin: 0;
   background-image: url(images/unchecked.svg);
@@ -96,7 +96,7 @@ img {
   height: 1em;
   -webkit-print-color-adjust: exact;
 }
-.form-check-input:focus {
+.form-switch .form-check-input:focus {
   border-color: #86b7fe;
   background-image: url(images/checked-focus.svg);
   outline: 0;
@@ -120,4 +120,13 @@ img {
   text-align: center;
   margin-top: 2em;
   opacity: 0.5;
+}
+.voices-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5em;
+}
+.voices-box input,
+label {
+  cursor: pointer;
 }
