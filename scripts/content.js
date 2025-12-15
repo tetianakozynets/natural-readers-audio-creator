@@ -55,7 +55,7 @@ window.addEventListener("load", () => {
                 console.log(`end split`);
                 let newBlocks = afterSplit.length - beforeSplit.length;
                 globalIndex += newBlocks;
-                for (let j = 0; j <= newBlocks; j++) {
+                for (let j = 0; j < newBlocks; j++) {
                   voiceOrder.push(voiceName);
                 }
               }
@@ -72,6 +72,7 @@ window.addEventListener("load", () => {
         const btnArray = Array.from(voiceWrapBtn);
         btnArray.shift();
 
+        // pick a voice
         btnArray.forEach((btn, index) => {
           btn.click();
 
@@ -84,16 +85,69 @@ window.addEventListener("load", () => {
             if (!voiceOrder[index]) return;
             const voiceName = voiceOrder[index] || "Carole";
 
-            //   console.log(index);
             const voice = voiceArray.find((el) =>
               el.textContent.trim().includes(voiceName)
             );
-
             //to pick a voice;
             voice.click();
 
             //to close voices popup
             btn.click();
+            // voices logic
+            const speedBtns = Array.from(
+              document.querySelectorAll(
+                "button.mat-focus-indicator.mat-menu-trigger.read-item-speed.mat-button.mat-button-base.ng-star-inserted"
+              )
+            );
+            speedBtns.shift();
+            //speed logic
+            if (speedBtns[index]) {
+              speedBtns[index].click();
+            } else {
+              console.log("no such element");
+            }
+
+            const speedInput = document.querySelector(
+              'input[name="speedInput"]'
+            );
+
+            const speedRegulators = Array.from(
+              document.querySelectorAll(
+                ".com-flex-between.ng-star-inserted > button.mat-icon-button.mat-button-base"
+              )
+            );
+            let decreaseBtn;
+            let increaseBtn;
+            speedRegulators.forEach((button) => {
+              if (
+                button.children[0].children[0].children[0].getAttribute(
+                  "xlink:href"
+                ) == "#nr_add"
+              ) {
+                increaseBtn = button;
+              }
+              if (
+                button.children[0].children[0].children[0].getAttribute(
+                  "xlink:href"
+                ) == "#nr_remove"
+              ) {
+                decreaseBtn = button;
+              }
+            });
+
+            const targetSpeed = voiceName === "Carole" ? 150 : 165;
+            const currentSpeed = Number(speedInput.value);
+            const diff = Math.abs(targetSpeed - currentSpeed);
+            //console.log(`difference: ${diff}`);
+            const changeSpeedBtn =
+              currentSpeed > targetSpeed ? decreaseBtn : increaseBtn;
+
+            for (let i = 0; i < diff / 5; i++) {
+              changeSpeedBtn.click();
+            }
+
+            // click to close
+            speedBtns[index].click();
           }
         });
       }
