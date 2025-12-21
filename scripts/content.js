@@ -18,7 +18,7 @@ window.addEventListener("load", () => {
         for (let i = 0; i < narrations.length; i++) {
           let voiceName;
 
-          if (mainVoices === "Carol") {
+          if (mainVoices === "Carole") {
             voiceName =
               (i % 2 === 0) === isFirstVoicePrimary ? "Carole" : "Michael";
           } else {
@@ -57,15 +57,15 @@ window.addEventListener("load", () => {
               );
 
               if (splitText) {
-                console.log(`${globalIndex}`);
+                console.log(`${globalIndex} needs to be splitted`);
                 let beforeSplit = document.querySelectorAll(".read-item-text");
                 console.log(`start split`);
                 splitText.click();
                 let afterSplit = document.querySelectorAll(".read-item-text");
                 console.log(`end split`);
                 let newBlocks = afterSplit.length - beforeSplit.length;
-                globalIndex += newBlocks;
-                for (let j = 0; j < newBlocks; j++) {
+                globalIndex += newBlocks + 1;
+                for (let j = 0; j <= newBlocks; j++) {
                   voiceOrder.push(voiceName);
                 }
               }

@@ -1,9 +1,9 @@
 const parseNarrations = (text) => {
-  const blocks = text.split(/\[?\s*(?:optional\s+)?narration\s*/i).slice(1);
+  const blocks = text.split(/(?:optional\s+)?narration\s*/i).slice(1);
   const result = [];
 
   for (let block of blocks) {
-    const headerMatch = block.match(/^(\d+)\s*([A-Za-z]?)/i);
+    const headerMatch = block.match(/^(\d+)([A-Za-z]?)/i);
     if (!headerMatch) continue;
 
     const number = headerMatch[1];
