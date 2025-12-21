@@ -116,10 +116,10 @@ img {
   background-color: #537cdb;
 }
 .signature {
-  font-size: 0.3em;
+  font-size: 0.1em;
   text-align: center;
-  margin-top: 2em;
-  opacity: 0.5;
+  margin-top: 8em;
+  opacity: 0.4;
 }
 .voices-box {
   display: flex;
