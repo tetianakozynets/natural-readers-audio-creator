@@ -1,44 +1,33 @@
-<h1>Natural Readers Narration Uploader: Chrome Extension</h1>
+# Natural Readers Narration Uploader – Chrome Extension
 
 This Chrome extension automatically uploads narration text into NaturalReaders.com and assigns voices to each narration entry. It is designed to speed up workflow for users who work with many narrations and want to automate repetitive tasks.
 
-<h3>⭐ Features</h3>
+## ⭐ Features
 
-<ul>
-    <li>Upload a .txt file containing narration blocks (“Narration 4A”, “Optional Narration 4b”, etc.)
-    </li>
-    <li>Parses narrations into a structured format:</li>
-    <ul type="disc">
-        <li>Supports lettered variations (A, B, C…)</li>
-        <li>Supports optional narrations</li>
-        <li>Handles narrations without letters</li>
-    </ul>
-    <li>Automatically inserts narration text into NaturalReaders text fields</li>
-    <li>Assigns a voice to all narrations belonging to the same number (e.g., all “4a”, “4b” use the same voice)</li>
-    <li>Optional <strong>auto-download</strong> of generated audio files</li>
-    <li>Works only on <strong>NaturalReaders.com</strong>, preventing mis-clicks on other sites</li>
-</ul>
+- Upload a `.txt` file containing narration blocks (“Narration 4A”, “Optional Narration 4b”, etc.)
+- Parses narrations into a structured format:
+  - Supports lettered variations (A, B, C…)
+  - Supports optional narrations
+  - Handles narrations without letters
+- Automatically inserts narration text into NaturalReaders text fields
+- Assigns a voice to all narrations belonging to the same number (e.g., all “4a”, “4b” use the same voice)
+- Optional **auto-download** of generated audio files
+- Works only on **NaturalReaders.com**, preventing mis-clicks on other sites
 
-<h3>📂 How It Works<h3>
+## 📂 How It Works
 
-<ol>
-    <li>Click the upload area or drag-and-drop a .txt file.</li>
-    <li>The extension reads the file but does not send it until you click Start.</li>
-    <li>After clicking Start, the extension sends the parsed narrations to the background script.</li>
-    <li>The content script:
-        <ul type="disc">
-            <li>Creates text blocks in NaturalReaders</li>
-            <li>Fills in narration text</li>
-            <li>Applies the correct voice pattern</li>
-        </ul>
-    </li>
-    <li>(Optional) Automatically triggers audio file downloads.</li>
-</ol>
+1. Click the upload area or drag-and-drop a `.txt` file.
+2. The extension reads the file but does not send it until you click **Start**.
+3. After clicking **Start**, the extension sends the parsed narrations to the background script.
+4. The content script:
+   - Creates text blocks in NaturalReaders
+   - Fills in narration text
+   - Applies the correct voice pattern
+5. (Optional) Automatically triggers audio file downloads.
 
-<h3>📄 File Format Requirements</h3>
+## 📄 File Format Requirements
 
-Your .txt file must contain narration sections in this format:
-
+Your `.txt` file must contain narration sections in this format:
 Narration 4a
 Your text here...
 
@@ -48,27 +37,20 @@ Optional text...
 Narration 10
 Another narration without a letter
 
-“Optional Narration” is supported.
+- “Optional Narration” is supported.
+- Letters (`a`, `b`, `c`…) are grouped under the same narration number.
+- Narrations without a letter are treated as `text` under that number.
 
-Letters (a, b, c…) are grouped under the same narration number.
+## 🛠 Installation (Developer Mode)
 
-Narrations without a letter are treated as "text" under that number.
+1. Download or clone the extension folder.
+2. Go to **chrome://extensions/**
+3. Enable **Developer Mode** (top right).
+4. Click **Load unpacked**.
+5. Select your extension folder.
 
-<h3>🛠 Installation (Developer Mode)</h3>
+## ⚠ Notes
 
-<ol>
-    <li>Installation (Developer Mode)</li>
-    <li>Download or clone the extension folder.</li>
-    <li>Go to <strong>chrome://extensions/</strong>.</li>
-    <li>Enable <strong>Developer Mode</strong>. (top right).</li>
-    <li>Click <strong>Load unpacked</strong>.</li>
-    <li>Select your extension folder.</li>
-</ol>
-
-<h3>⚠ Notes</h3>
-
-<ul>
-    <li>Only works on <strong>NaturalReaders.com</strong></li>
-    <li>You must upload a .txt before clicking <strong>Start</strong></li>
-    <li>Your file is processed <strong>locally</strong>, never uploaded</li>
-</ul>
+- Only works on **NaturalReaders.com**
+- You must upload a `.txt` before clicking **Start**
+- Your file is processed **locally**, never uploaded
