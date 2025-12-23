@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Natural Readers audio creater",
+  "name": "Natural Readers audio uploader",
   "description": "Automatically generates audio narrations without manually inserting each piece",
   "version": "1.0",
   "action": {
@@ -12,7 +12,7 @@
   "background": {
     "service_worker": "scripts/background.js"
   },
-  "permissions": ["activeTab", "scripting", "downloads", "storage", "tabs"],
+  "permissions": ["activeTab", "downloads", "tabs"],
   "host_permissions": [
     "*://*.naturalreaders.com/*",
     "*://naturalreaders.com/*"
